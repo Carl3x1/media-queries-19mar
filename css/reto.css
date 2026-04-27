@@ -1,0 +1,73 @@
+.contenedor{
+    display: grid;
+    max-width: 1024px;
+    margin: auto;
+    grid-template-areas:
+        "header"
+        "menu"
+        "info"
+        "valores"
+        "contenido"
+        "imagenes"
+        "footer";
+    grid-template-rows: 100px 50px 150px 100px 120px 100px 50px;
+}
+header{
+    grid-area: header;
+    background: orange;
+    text-align: center;
+}
+nav{
+    grid-area: menu;
+    background: lightgreen;
+    text-align: center;
+}
+.info{
+    grid-area: info;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    text-align: center;
+    background: whitesmoke;
+}
+.valores{
+    grid-area: valores;
+    background: wheat;
+    text-align: center;
+}
+main{
+    grid-area: contenido;
+    background: grey;
+    text-align: center;
+}
+.imagenes{
+    grid-area: imagenes;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+}
+
+.imagenes div{
+    border: 1px solid black;
+    text-align: center;
+}
+footer{
+    grid-area: footer;
+    background: yellow;
+    text-align: center;
+}
+.imagenes>div:nth-child(odd){
+    background: greenyellow;
+}
+.imagenes>div:nth-child(even){
+    background: lightcoral
+}
+@media(max-width:768px){
+    .info{
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+    .imagenes{
+        display: grid;
+        grid-template-columns: repeat(2 , 1fr);
+    }
+}
